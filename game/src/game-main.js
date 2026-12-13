@@ -25,7 +25,11 @@ export function newGame(seed) {
 function aimMessage(G) {
   const phase = PHASES[phaseForCast(G.day.castNumber)];
   G.message = `${phase.name} at the pier. Hold SPACE to charge, release to cast.`;
-  G.hint = "1-3 spot · S shop · M mute";
+  const tip = phase.name === "Night" ? "Glow lures earn their keep now."
+    : phase.name === "Dusk" ? "Lantern light draws the trout in."
+    : phase.name === "Dawn" ? "Golden Dace feed in the shallows."
+    : "Far casts reach the deep fish.";
+  G.hint = `1-3 spot · S shop · M mute · ${tip}`;
 }
 
 export function startDay(G) {
